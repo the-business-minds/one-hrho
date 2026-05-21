@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are You Happy?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .option label {
+            display: block;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 3px solid #e1e8ed;
+            border-radius: 15px;
+            padding: 25px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option input[type="radio"] {
+            display: none;
+        }
+
+        .option input[type="radio"]:checked + label {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .emoji {
+            font-size: 2.5em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .option-text {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Success Page */
+        .success {
+            display: none;
+        }
+
+        .success.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .emoji-success {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        .thank-you {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Survey Form -->
+        <div id="survey">
+            <h1>Hello!</h1>
+            <p class="subtitle">I have one simple question for you</p>
+            
+            <form id="surveyForm">
+                <p class="question">Are you happy?</p>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="yes" name="happiness" value="yes">
+                        <label for="yes">
+                            <span class="emoji">😊</span>
+                            <span class="option-text">Yes!</span>
+                        </label>
+                    </div>
+                    
+                    <div class="option">
+                        <input type="radio" id="no" name="happiness" value="no">
+                        <label for="no">
+                            <span class="emoji">😔</span>
+                            <span class="option-text">Not really</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" disabled>Submit</button>
+            </form>
+        </div>
+
+        <!-- Success Page -->
+        <div id="success" class="success">
+            <span class="emoji-success">🎉</span>
+            <h2>Thank you!</h2>
+            <p class="thank-you">Your answer has been recorded</p>
+            <p style="color: #666; margin-top: 10px;">Take care of yourself!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('surveyForm');
+        const radios = document.querySelectorAll('input[name="happiness"]');
+        const btn = form.querySelector('.btn');
+        const survey = document.getElementById('survey');
+        const success = document.getElementById('success');
+
+        // Enable/disable button based on selection
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                btn.disabled = false;
+            });
+        });
+
+        // Handle form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // In a real app, you'd send the answer to a server here
+            const answer = document.querySelector('input[name="happiness"]:checked').value;
+            console.log('Answer:', answer);
+            
+            // Show success page
+            survey.style.display = 'none';
+            success.classList.add('active');
+            
+            // If you want to go back, you could add a button here
+            setTimeout(() => {
+                // Optional: Reset after 3 seconds (comment out to keep success page)
+                // document.location.reload();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
