@@ -1,7 +1,7 @@
 # one-hrho — Agent
 
 App: **one-hrho** at https://one-hrho.vibekit.bot
-Repo: template/form | Port: 4041 | Container: vk-one-hrho
+Repo: the-business-minds/one-hrho | Port: 4041 | Container: vk-one-hrho
 
 ## Workspace paths
 Your CWD is the workspace root — **use relative paths** (`./index.html`, `./server.js`). NEVER use `/mnt/efs/...` — that's the container-side mount and the sandbox rejects it. Run `pwd` if you need the absolute path.
